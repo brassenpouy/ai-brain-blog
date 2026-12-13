@@ -1,0 +1,111 @@
+:root {
+  --si-lhs: #b8642a;
+  --si-rhs: #2f6d73;
+}
+
+:root[data-theme="dark"] {
+  --si-lhs: #f0a46b;
+  --si-rhs: #8fc7c3;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.si-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.si-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.si-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.si-axis {
+  stroke: var(--primary);
+  stroke-width: 1.2;
+}
+
+.si-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.si-bar {
+  stroke-width: 1.5;
+}
+
+.si-lhs {
+  fill: color-mix(in srgb, var(--si-lhs) 25%, transparent);
+  stroke: var(--si-lhs);
+}
+
+.si-rhs {
+  fill: color-mix(in srgb, var(--si-rhs) 25%, transparent);
+  stroke: var(--si-rhs);
+}
+
+.si-label {
+  fill: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.si-value {
+  fill: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.si-controls {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.si-controls label {
+  color: var(--secondary);
+  display: grid;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.si-controls input[type="range"] {
+  accent-color: var(--si-lhs);
+  width: 100%;
+}
+
+.si-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.si-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 720px) {
+  .si-app {
+    padding: 14px;
+  }
+
+  .si-controls {
+    grid-template-columns: 1fr;
+  }
+}
