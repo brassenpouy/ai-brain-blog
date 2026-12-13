@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" role="img" aria-labelledby="title desc">
+  <title id="title">24 cm × 16 cm 的砖铺成 48 cm × 48 cm 的正方形</title>
+  <desc id="desc">正方形被分成 2 列、3 行，共 6 块长方形砖。每块砖宽 24 cm、高 16 cm，正方形边长 48 cm。</desc>
+  <rect width="480" height="440" fill="#f8f7f4"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+    <text x="24" y="32" font-size="18" font-weight="700" fill="#202326">24 cm × 16 cm 的砖，铺成 48 cm × 48 cm</text>
+    <text x="24" y="55" font-size="13" fill="#6a6e72">2 列 × 3 行 = 6 块</text>
+
+    <g transform="translate(90 80)">
+      <rect x="0" y="0" width="300" height="300" fill="#e8e5de" stroke="#202326" stroke-width="1.5"/>
+      <line x1="150" y1="0" x2="150" y2="300" stroke="#2f5d60" stroke-width="1.2"/>
+      <line x1="0" y1="100" x2="300" y2="100" stroke="#2f5d60" stroke-width="1.2"/>
+      <line x1="0" y1="200" x2="300" y2="200" stroke="#2f5d60" stroke-width="1.2"/>
+
+      <text x="75" y="56" font-size="14" fill="#2f5d60" text-anchor="middle">24 cm</text>
+      <text x="225" y="56" font-size="14" fill="#2f5d60" text-anchor="middle">24 cm</text>
+      <text x="75" y="156" font-size="14" fill="#2f5d60" text-anchor="middle">24 cm</text>
+      <text x="225" y="156" font-size="14" fill="#2f5d60" text-anchor="middle">24 cm</text>
+      <text x="75" y="256" font-size="14" fill="#2f5d60" text-anchor="middle">24 cm</text>
+      <text x="225" y="256" font-size="14" fill="#2f5d60" text-anchor="middle">24 cm</text>
+
+      <text x="-34" y="54" font-size="13" fill="#6a6e72" text-anchor="middle" transform="rotate(-90 -34 54)">16 cm</text>
+      <text x="-34" y="154" font-size="13" fill="#6a6e72" text-anchor="middle" transform="rotate(-90 -34 154)">16 cm</text>
+      <text x="-34" y="254" font-size="13" fill="#6a6e72" text-anchor="middle" transform="rotate(-90 -34 254)">16 cm</text>
+
+      <line x1="0" y1="322" x2="300" y2="322" stroke="#6a6e72" stroke-width="1"/>
+      <line x1="0" y1="316" x2="0" y2="328" stroke="#6a6e72" stroke-width="1"/>
+      <line x1="300" y1="316" x2="300" y2="328" stroke="#6a6e72" stroke-width="1"/>
+      <text x="150" y="344" font-size="13" fill="#6a6e72" text-anchor="middle">48 cm</text>
+    </g>
+
+    <text x="24" y="420" font-size="12" fill="#6a6e72">边长取 24 和 16 的最小公倍数；面积相等说明没有空隙。</text>
+  </g>
+</svg>
