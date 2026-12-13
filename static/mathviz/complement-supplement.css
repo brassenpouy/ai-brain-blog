@@ -69,6 +69,10 @@
 .cs-label {
   font-size: 12px;
   font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
 }
 
 .cs-label-x {

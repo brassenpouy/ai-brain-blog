@@ -124,9 +124,9 @@
       complementArc.setAttribute("d", x > 89.5 ? "" : arc(x, 90, 82));
       supplementArc.setAttribute("d", x > 179.5 ? "" : arc(x, 180, 112));
 
-      const xMid = point(x / 2, 68);
-      const cMid = point((x + 90) / 2, 96);
-      const sMid = point((x + 180) / 2, 126);
+      const xMid = point(x / 2, 76);
+      const cMid = point((x + 90) / 2, 108);
+      const sMid = point((x + 180) / 2, 142);
       xLabel.setAttribute("x", xMid.x);
       xLabel.setAttribute("y", xMid.y + 5);
       xLabel.textContent = x < 0.5 ? "" : `x = ${format(x)}°`;
