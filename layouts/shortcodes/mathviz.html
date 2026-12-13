@@ -1,0 +1,6 @@
+{{- $name := .Get "name" | default "fraction-lab" -}}
+<link rel="stylesheet" href="/mathviz/{{ $name }}.css">
+<div class="mathviz" data-viz="{{ $name }}">
+  <noscript><p>这个交互需要 JavaScript。请启用 JavaScript 后刷新页面。</p></noscript>
+</div>
+<script src="/mathviz/{{ $name }}.js" defer></script>

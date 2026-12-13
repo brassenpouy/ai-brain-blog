@@ -62,6 +62,10 @@ menu:
       name: "文章"
       url: "/posts/"
       weight: 10
+    - identifier: math
+      name: "数学"
+      url: "/math/"
+      weight: 15
     - identifier: tags
       name: "标签"
       url: "/tags/"
