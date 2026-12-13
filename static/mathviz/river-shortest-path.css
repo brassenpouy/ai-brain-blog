@@ -1,0 +1,193 @@
+:root {
+  --rs-river: #2f6d73;
+  --rs-a: #b8642a;
+  --rs-b: #7a5aa6;
+  --rs-p: #c2413a;
+  --rs-guide: #3d7a4f;
+}
+
+:root[data-theme="dark"] {
+  --rs-river: #8fc7c3;
+  --rs-a: #f0a46b;
+  --rs-b: #b9a0e0;
+  --rs-p: #ef8b84;
+  --rs-guide: #8fd19e;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.rs-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.rs-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rs-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.rs-river {
+  stroke: var(--rs-river);
+  stroke-width: 4;
+}
+
+.rs-guide {
+  stroke: var(--rs-guide);
+  stroke-dasharray: 7 5;
+  stroke-width: 1.5;
+}
+
+.rs-seg {
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.rs-seg-ap {
+  stroke: var(--rs-a);
+}
+
+.rs-seg-pb {
+  stroke: var(--rs-b);
+}
+
+.rs-seg-ap2 {
+  stroke: var(--rs-guide);
+  stroke-dasharray: 5 4;
+}
+
+.rs-point {
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.rs-point-a {
+  fill: var(--rs-a);
+}
+
+.rs-point-b {
+  fill: var(--rs-b);
+}
+
+.rs-point-p {
+  fill: var(--rs-p);
+}
+
+.rs-point-a2 {
+  fill: var(--rs-guide);
+}
+
+.rs-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.rs-river-label {
+  fill: var(--rs-river);
+  font-size: 13px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.rs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.rs-controls > label:not(.rs-toggle) {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.rs-controls input[type="range"] {
+  accent-color: var(--rs-p);
+  width: 100%;
+}
+
+.rs-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-toggle {
+  align-items: center;
+  color: var(--secondary);
+  display: flex;
+  font-size: 12px;
+  gap: 7px;
+}
+
+.rs-toggle input {
+  accent-color: var(--rs-guide);
+}
+
+.rs-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.rs-readout[data-min="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rs-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rs-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.rs-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rs-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .rs-app {
+    padding: 14px;
+  }
+}
