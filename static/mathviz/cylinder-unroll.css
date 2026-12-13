@@ -1,0 +1,161 @@
+:root {
+  --cu-rope: #2f6d73;
+  --cu-body: #e8e5de;
+  --cu-grid: #c9c4b9;
+}
+
+:root[data-theme="dark"] {
+  --cu-rope: #8fc7c3;
+  --cu-body: #2f3236;
+  --cu-grid: #4a4e52;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.cu-app {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--entry);
+  padding: 18px;
+}
+
+.cu-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cu-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.cu-cylinder,
+.cu-flat {
+  transition: opacity 140ms linear;
+}
+
+.cu-body {
+  fill: var(--cu-body);
+  stroke: var(--secondary);
+  stroke-width: 1.5;
+}
+
+.cu-flat-body {
+  fill: var(--cu-body);
+  stroke: var(--secondary);
+  stroke-width: 1.5;
+}
+
+.cu-cut {
+  stroke: var(--secondary);
+  stroke-dasharray: 5 5;
+  stroke-width: 1.2;
+}
+
+.cu-rope {
+  fill: none;
+  stroke: var(--cu-rope);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.cu-grid {
+  stroke: var(--cu-grid);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.cu-diagonal {
+  stroke: var(--cu-rope);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.cu-title {
+  fill: var(--primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cu-dim {
+  fill: var(--secondary);
+  font-size: 13px;
+}
+
+.cu-accent {
+  fill: var(--cu-rope);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cu-hint {
+  fill: var(--secondary);
+  font-size: 12px;
+}
+
+.cu-controls {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.cu-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 220px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.cu-controls input[type="range"] {
+  accent-color: var(--cu-rope);
+  width: 100%;
+}
+
+.cu-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cu-controls button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 14px;
+}
+
+.cu-controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cu-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cu-note {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 720px) {
+  .cu-app {
+    padding: 14px;
+  }
+}

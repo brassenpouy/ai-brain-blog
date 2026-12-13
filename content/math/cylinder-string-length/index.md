@@ -27,7 +27,7 @@ x.com 上 Math Files 贴出了这道 1995 年 TIMSS 的题（[原帖](https://x.
 
 展开不会改变绳子的长度。绳子从螺旋线变成四条斜线，四圈正好对应四个相同的直角三角形。
 
-![圆柱展开后，绕绳变成四条斜线](/images/cylinder-string-unwrap.svg)
+{{< mathviz name="cylinder-unroll" >}}
 
 ## 一圈有多少
 
