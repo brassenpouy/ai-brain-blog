@@ -1,0 +1,140 @@
+:root {
+  --iex-a: #2f6d73;
+  --iex-b: #b8642a;
+  --iex-c: #7a5aa6;
+}
+
+:root[data-theme="dark"] {
+  --iex-a: #8fc7c3;
+  --iex-b: #f0a46b;
+  --iex-c: #b9a0e0;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.iex-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.iex-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.iex-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.iex-circle {
+  fill-opacity: 0.12;
+  stroke-width: 2;
+}
+
+.iex-circle-a {
+  fill: var(--iex-a);
+  stroke: var(--iex-a);
+}
+
+.iex-circle-b {
+  fill: var(--iex-b);
+  stroke: var(--iex-b);
+}
+
+.iex-circle-c {
+  fill: var(--iex-c);
+  stroke: var(--iex-c);
+}
+
+.iex-set-label {
+  fill: var(--secondary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.iex-count {
+  fill: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.iex-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.iex-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.iex-controls input[type="range"] {
+  accent-color: var(--iex-a);
+  width: 100%;
+}
+
+.iex-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.iex-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.iex-readout[data-n1000="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.iex-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.iex-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.iex-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.iex-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .iex-app {
+    padding: 14px;
+  }
+}
