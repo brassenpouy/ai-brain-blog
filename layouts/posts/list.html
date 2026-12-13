@@ -1,51 +1,36 @@
 {{ define "main" }}
-{{ $pages := where site.RegularPages "Section" "in" (slice "chips" "software") }}
-{{ $pages = $pages.ByLastmod.Reverse }}
-{{ $paginator := .Paginate $pages }}
+{{ $sections := slice (site.GetPage "section" "chips") (site.GetPage "section" "software") (site.GetPage "section" "math") }}
+{{ $total := 0 }}
+{{ range $sections }}{{ $total = add $total (len .RegularPages) }}{{ end }}
 
 <header class="list-header">
   <h1 class="list-title">{{ .Title }}</h1>
-  {{ with .Description }}
-  <p class="list-description">{{ . | plainify }}</p>
-  {{ end }}
+  <p class="list-description">按专栏浏览；完整时间线在归档页。</p>
 </header>
 
 <div class="list-subhead">
-  <span>共 {{ len $pages }} 篇</span>
-  {{ with .OutputFormats.Get "rss" }}
-  <a href="{{ .RelPermalink }}">RSS</a>
-  {{ end }}
+  <span>共 {{ $total }} 篇</span>
+  <a href="{{ "/archives/" | relLangURL }}">按时间浏览全部</a>
 </div>
 
-<section class="home-list posts-list">
-  {{ range $paginator.Pages }}
-  <article class="home-entry">
-    <a class="home-entry-link" href="{{ .RelPermalink }}">
-      <h2>{{ .Title }}</h2>
-      {{ with .Description }}
-      <p>{{ . | plainify }}</p>
-      {{ else }}
-      <p>{{ .Summary | plainify | htmlUnescape | truncate 140 }}</p>
+<section class="column-grid">
+  {{ range $sections }}
+  <div class="column-card">
+    <div class="column-head">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <span>{{ len .RegularPages }} 篇</span>
+    </div>
+    <p class="column-description">{{ .Description }}</p>
+    <ul class="column-latest">
+      {{ range first 3 .RegularPages.ByLastmod.Reverse }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      </li>
       {{ end }}
-      <div class="home-entry-meta">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
-        <span>·</span>
-        <span>{{ .ReadingTime }} 分钟</span>
-      </div>
-      {{ with .Params.tags }}
-      <div class="home-entry-tags">
-        {{ range . }}<span>#{{ . }}</span>{{ end }}
-      </div>
-      {{ end }}
-    </a>
-  </article>
+    </ul>
+    <a class="column-more" href="{{ .RelPermalink }}">查看全部 →</a>
+  </div>
   {{ end }}
 </section>
-
-{{ if gt $paginator.TotalPages 1 }}
-<nav class="list-pagination">
-  {{ with $paginator.Prev }}<a href="{{ .URL }}">上一页</a>{{ end }}
-  {{ with $paginator.Next }}<a href="{{ .URL }}">下一页</a>{{ end }}
-</nav>
-{{ end }}
 {{ end }}

@@ -34,6 +34,7 @@ params:
   ShowCodeCopyButtons: true
   ShowWordCount: false
   ShowRssButtonInSectionTermList: true
+  ShowAllPagesInArchive: true
   ShowFullTextinRSS: true
   ShowToc: true
   TocOpen: false
