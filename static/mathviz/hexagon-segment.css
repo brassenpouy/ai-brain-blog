@@ -1,0 +1,115 @@
+:root {
+  --hs-circle: #2f6d73;
+  --hs-sector: #b8642a;
+  --hs-tri: #f1e7d0;
+}
+
+:root[data-theme="dark"] {
+  --hs-circle: #8fc7c3;
+  --hs-sector: #f0a46b;
+  --hs-tri: #2a2a2a;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.hs-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.hs-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hs-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.hs-circle {
+  fill: color-mix(in srgb, var(--hs-circle) 4%, transparent);
+  stroke: var(--hs-circle);
+  stroke-width: 2;
+}
+
+.hs-hex {
+  fill: none;
+  stroke: var(--hs-circle);
+  stroke-width: 1.8;
+}
+
+.hs-sector {
+  fill: color-mix(in srgb, var(--hs-sector) 22%, transparent);
+  stroke: none;
+}
+
+.hs-tri {
+  fill: var(--hs-tri);
+  stroke: var(--hs-sector);
+  stroke-width: 1.5;
+}
+
+.hs-chord {
+  stroke: var(--hs-sector);
+  stroke-width: 3;
+}
+
+.hs-arc {
+  fill: none;
+  stroke: var(--hs-sector);
+  stroke-width: 4;
+}
+
+.hs-center,
+.hs-point {
+  fill: var(--hs-sector);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.hs-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.hs-controls {
+  margin-top: 10px;
+}
+
+.hs-toggle {
+  align-items: center;
+  color: var(--secondary);
+  display: inline-flex;
+  font-size: 12px;
+  gap: 7px;
+}
+
+.hs-toggle input {
+  accent-color: var(--hs-sector);
+}
+
+.hs-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 720px) {
+  .hs-app {
+    padding: 14px;
+  }
+}
