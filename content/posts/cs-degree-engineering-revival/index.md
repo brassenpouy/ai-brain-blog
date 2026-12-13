@@ -2,7 +2,7 @@
 title: "CS 学位降温，工程专业回暖"
 date: "2026-12-07"
 lastmod: "2026-12-13T14:40:00+08:00"
-description: "CS 在失宠，工程在复兴？John Crickett 的四个百分比，只有一个能被公开数据直接支持。"
+description: "CS 在失宠，工程在复兴？John Crickett 的四个百分比，公开数据只能支持一部分。"
 tags:
   - "教育"
   - "CS"
