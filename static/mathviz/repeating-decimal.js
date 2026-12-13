@@ -29,10 +29,10 @@
   const template = `
     <div class="rd-display" id="rd-display"></div>
     <div class="rd-controls">
-      <label>不循环部分
+      <label>前面的数字
         <input id="rd-prefix" type="text" inputmode="numeric" maxlength="3" placeholder="可空">
       </label>
-      <label>循环节
+      <label>重复部分
         <input id="rd-block" type="text" inputmode="numeric" maxlength="4" value="3">
       </label>
     </div>
