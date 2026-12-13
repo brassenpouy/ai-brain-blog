@@ -1,0 +1,146 @@
+:root {
+  --at-tri: #2f6d73;
+  --at-alt: #b8642a;
+  --at-point: #7a5aa6;
+}
+
+:root[data-theme="dark"] {
+  --at-tri: #8fc7c3;
+  --at-alt: #f0a46b;
+  --at-point: #b9a0e0;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.at-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.at-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.at-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.at-tri {
+  fill: color-mix(in srgb, var(--at-tri) 7%, transparent);
+  stroke: var(--at-tri);
+  stroke-width: 2.5;
+}
+
+.at-side {
+  stroke: var(--at-tri);
+  stroke-width: 2;
+}
+
+.at-altitude {
+  stroke: var(--at-alt);
+  stroke-dasharray: 6 4;
+  stroke-width: 3;
+}
+
+.at-right {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 1.4;
+}
+
+.at-point {
+  fill: var(--at-tri);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.at-point-c,
+.at-point-d {
+  fill: var(--at-point);
+}
+
+.at-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.at-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.at-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.at-controls input[type="range"] {
+  accent-color: var(--at-alt);
+  width: 100%;
+}
+
+.at-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.at-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.at-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.at-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.at-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .at-app {
+    padding: 14px;
+  }
+}
