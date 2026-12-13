@@ -1,0 +1,149 @@
+:root {
+  --rsq-bar: #b8642a;
+  --rsq-sum: #c2413a;
+  --rsq-bound: #3d7a4f;
+}
+
+:root[data-theme="dark"] {
+  --rsq-bar: #f0a46b;
+  --rsq-sum: #ef8b84;
+  --rsq-bound: #8fd19e;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.rsq-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.rsq-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rsq-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.rsq-axis {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+
+.rsq-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.rsq-bound {
+  stroke: var(--rsq-bound);
+  stroke-dasharray: 6 5;
+  stroke-width: 1.5;
+}
+
+.rsq-bound-label {
+  fill: var(--rsq-bound);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rsq-bar {
+  fill: var(--rsq-bar);
+}
+
+.rsq-bar.rsq-future {
+  fill: color-mix(in srgb, var(--rsq-bar) 22%, transparent);
+}
+
+.rsq-bar.rsq-active {
+  fill: var(--rsq-bar);
+}
+
+.rsq-sum {
+  fill: none;
+  stroke: var(--rsq-sum);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.rsq-tick {
+  fill: var(--secondary);
+  font-size: 12px;
+}
+
+.rsq-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.rsq-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.rsq-controls input[type="range"] {
+  accent-color: var(--rsq-bar);
+  width: 100%;
+}
+
+.rsq-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rsq-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.rsq-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rsq-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.rsq-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rsq-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .rsq-app {
+    padding: 14px;
+  }
+}
