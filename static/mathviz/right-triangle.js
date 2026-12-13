@@ -82,9 +82,9 @@
       triangle.setAttribute("points", `${OX},${OY} ${bx},${by} ${tx},${ty}`);
 
       labelA.setAttribute("x", (OX + bx) / 2);
-      labelA.setAttribute("y", OY + 24);
+      labelA.setAttribute("y", OY + 26);
       labelA.textContent = `a = ${a}`;
-      labelB.setAttribute("x", OX - 22);
+      labelB.setAttribute("x", OX - 43);
       labelB.setAttribute("y", (OY + ty) / 2 + 5);
       labelB.textContent = `b = ${b}`;
       const mx = (bx + tx) / 2;
@@ -92,7 +92,7 @@
       const dx = bx - tx;
       const dy = by - ty;
       const len = Math.hypot(dx, dy) || 1;
-      const offset = 52;
+      const offset = 58;
       labelC.setAttribute("x", mx + (dy / len) * offset);
       labelC.setAttribute("y", my - (dx / len) * offset + 5);
       labelC.textContent = `c = ${format(c)}`;
