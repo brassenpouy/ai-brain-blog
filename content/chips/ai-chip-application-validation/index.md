@@ -10,6 +10,8 @@ tags:
   - "性能"
 draft: false
 slug: "ai-chip-application-validation"
+aliases:
+  - "/posts/ai-chip-application-validation/"
 ---
 
 ## 先看一个交付场景

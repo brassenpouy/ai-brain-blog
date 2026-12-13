@@ -11,6 +11,8 @@ tags:
   - "Lean"
 draft: false
 slug: "formal-verification-gpu-kernel-testing"
+aliases:
+  - "/posts/formal-verification-gpu-kernel-testing/"
 ---
 
 ## 一条帖子背后的论文

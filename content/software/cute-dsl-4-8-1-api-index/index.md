@@ -9,6 +9,8 @@ tags:
   - "API"
 draft: false
 slug: "cute-dsl-4-8-1-api-index"
+aliases:
+  - "/posts/cute-dsl-4-8-1-api-index/"
 ---
 
 ## 范围

@@ -9,6 +9,8 @@ tags:
   - "科普"
 draft: false
 slug: "why-gpu-parallel"
+aliases:
+  - "/posts/why-gpu-parallel/"
 ---
 
 ## 先看一道题

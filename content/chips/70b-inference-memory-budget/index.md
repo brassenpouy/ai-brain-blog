@@ -10,6 +10,8 @@ tags:
   - "KV cache"
 draft: false
 slug: "70b-inference-memory-budget"
+aliases:
+  - "/posts/70b-inference-memory-budget/"
 ---
 
 ## 先看一个具体场景

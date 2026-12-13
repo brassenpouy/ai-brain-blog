@@ -10,6 +10,8 @@ tags:
   - "性能"
 draft: false
 slug: "llm-api-trace-capture-replay"
+aliases:
+  - "/posts/llm-api-trace-capture-replay/"
 ---
 
 ## 先分清四种 trace

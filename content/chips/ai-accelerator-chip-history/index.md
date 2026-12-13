@@ -11,6 +11,8 @@ tags:
   - "国产芯片"
 draft: false
 slug: "ai-accelerator-chip-history"
+aliases:
+  - "/posts/ai-accelerator-chip-history/"
 ---
 
 ## 先限定范围

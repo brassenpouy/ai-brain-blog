@@ -11,6 +11,8 @@ tags:
   - "Python"
 draft: false
 slug: "cute-dsl-4-8-1-guide"
+aliases:
+  - "/posts/cute-dsl-4-8-1-guide/"
 ---
 
 ## 它是什么

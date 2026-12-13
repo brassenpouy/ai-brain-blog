@@ -17,6 +17,8 @@ pagination:
 
 permalinks:
   posts: "/posts/:slug/"
+  chips: "/chips/:slug/"
+  software: "/software/:slug/"
 
 params:
   env: "production"
@@ -39,7 +41,8 @@ params:
   hideFooter: false
   disableScrollToTop: false
   mainSections:
-    - posts
+    - chips
+    - software
   socialIcons: []
   cloudflareWebAnalytics:
     # Cloudflare Dashboard -> Web Analytics -> Add a site -> copy the token.
@@ -62,10 +65,18 @@ menu:
       name: "文章"
       url: "/posts/"
       weight: 10
+    - identifier: chips
+      name: "芯片"
+      url: "/chips/"
+      weight: 12
+    - identifier: software
+      name: "软件"
+      url: "/software/"
+      weight: 14
     - identifier: math
       name: "数学"
       url: "/math/"
-      weight: 15
+      weight: 16
     - identifier: tags
       name: "标签"
       url: "/tags/"

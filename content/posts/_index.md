@@ -1,4 +1,4 @@
 ---
-title: "文章"
-description: "芯片、软件栈、推理工程和数学题。"
+title: "全部文章"
+description: "芯片、软件栈和推理工程的全部文章。"
 ---

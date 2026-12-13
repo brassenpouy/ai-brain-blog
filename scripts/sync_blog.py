@@ -22,7 +22,7 @@ CONTENT = ROOT / "content"
 POSTS = CONTENT / "posts"
 IMAGES = ROOT / "static" / "images"
 MANIFEST = ROOT / ".sync-posts.json"
-ALLOWED_SECTIONS = {"posts", "math"}
+ALLOWED_SECTIONS = {"posts", "math", "chips", "software"}
 
 
 def parse_scalar(value: str):

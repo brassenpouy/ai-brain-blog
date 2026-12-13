@@ -11,6 +11,8 @@ tags:
   - "MIG"
 draft: false
 slug: "cuda-exception-process-isolation"
+aliases:
+  - "/posts/cuda-exception-process-isolation/"
 ---
 
 ## 先定义隔离目标

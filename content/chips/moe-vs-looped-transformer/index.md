@@ -10,6 +10,8 @@ tags:
   - "硬件"
 draft: false
 slug: "moe-vs-looped-transformer"
+aliases:
+  - "/posts/moe-vs-looped-transformer/"
 ---
 
 ## 帖子里的两种架构

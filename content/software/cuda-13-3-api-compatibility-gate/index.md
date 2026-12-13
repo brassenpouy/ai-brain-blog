@@ -10,6 +10,8 @@ tags:
   - "GPU"
 draft: false
 slug: "cuda-13-3-api-compatibility-gate"
+aliases:
+  - "/posts/cuda-13-3-api-compatibility-gate/"
 ---
 
 ## 背景与边界
