@@ -1,0 +1,149 @@
+:root {
+  --cb-dark: #2f6d73;
+  --cb-light: #f1e7d0;
+  --cb-x: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --cb-dark: #417e82;
+  --cb-light: #d8cdb5;
+  --cb-x: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.cb-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.cb-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cb-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.cb-cell {
+  stroke: color-mix(in srgb, var(--primary) 14%, transparent);
+  stroke-width: 0.5;
+}
+
+.cb-dark {
+  fill: var(--cb-dark);
+}
+
+.cb-light {
+  fill: var(--cb-light);
+}
+
+.cb-cell.cb-is-removed {
+  opacity: 0.28;
+}
+
+.cb-border {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.cb-removed-cell {
+  fill: color-mix(in srgb, var(--theme) 72%, transparent);
+  stroke: var(--border);
+  stroke-dasharray: 5 4;
+  stroke-width: 2;
+}
+
+.cb-x {
+  stroke: var(--cb-x);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.cb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cb-controls button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 7px 11px;
+}
+
+.cb-controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cb-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cb-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.cb-readout[data-impossible="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cb-legend {
+  align-items: center;
+  color: var(--secondary);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.cb-legend span {
+  align-items: center;
+  display: inline-flex;
+  gap: 5px;
+}
+
+.cb-mini {
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: inline-block;
+  height: 11px;
+  width: 11px;
+}
+
+.cb-mini-dark {
+  background: var(--cb-dark);
+}
+
+.cb-mini-light {
+  background: var(--cb-light);
+}
+
+@media (max-width: 720px) {
+  .cb-app {
+    padding: 14px;
+  }
+}
