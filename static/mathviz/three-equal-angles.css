@@ -1,0 +1,182 @@
+:root {
+  --te-abc: #2f6d73;
+  --te-abd: #b8642a;
+  --te-dce: #7a5aa6;
+  --te-angle: #3d7a4f;
+}
+
+:root[data-theme="dark"] {
+  --te-abc: #8fc7c3;
+  --te-abd: #f0a46b;
+  --te-dce: #b9a0e0;
+  --te-angle: #8fd19e;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.te-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.te-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.te-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.te-tri {
+  stroke-linejoin: round;
+}
+
+.te-tri-abc {
+  fill: color-mix(in srgb, var(--te-abc) 6%, transparent);
+  stroke: var(--te-abc);
+  stroke-width: 2.5;
+}
+
+.te-tri-abd {
+  fill: color-mix(in srgb, var(--te-abd) 12%, transparent);
+  stroke: none;
+}
+
+.te-tri-dce {
+  fill: color-mix(in srgb, var(--te-dce) 12%, transparent);
+  stroke: none;
+}
+
+.te-seg {
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.te-seg-ad {
+  stroke: var(--te-abd);
+}
+
+.te-seg-de {
+  stroke: var(--te-dce);
+}
+
+.te-angle {
+  fill: none;
+  stroke: var(--te-angle);
+  stroke-width: 2;
+}
+
+.te-point {
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.te-point-a,
+.te-point-b,
+.te-point-c {
+  fill: var(--te-abc);
+}
+
+.te-point-d {
+  fill: var(--te-abd);
+}
+
+.te-point-e {
+  fill: var(--te-dce);
+}
+
+.te-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.te-angle-label {
+  fill: var(--te-angle);
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.te-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.te-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 300px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.te-controls input[type="range"] {
+  accent-color: var(--te-abd);
+  width: 100%;
+}
+
+.te-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.te-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.te-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.te-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.te-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.te-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .te-app {
+    padding: 14px;
+  }
+}
