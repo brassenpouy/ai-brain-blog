@@ -102,7 +102,7 @@
     const labels = {};
     ["A", "B", "C", "M", "N"].forEach((key) => {
       const text = make("text", {
-        y: key === "C" ? Y - 18 : Y + 48,
+        y: key === "C" ? Y - 50 : Y + 48,
         class: "sm-label",
         "text-anchor": "middle",
       });
