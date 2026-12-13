@@ -9,6 +9,8 @@ tags:
   - "科普"
 draft: false
 slug: "cylinder-string-length"
+aliases:
+  - "/posts/cylinder-string-length/"
 ---
 
 ## 题目

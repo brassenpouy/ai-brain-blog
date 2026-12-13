@@ -9,6 +9,8 @@ tags:
   - "科普"
 draft: false
 slug: "repeating-decimal-to-fraction"
+aliases:
+  - "/posts/repeating-decimal-to-fraction/"
 ---
 
 ## 先看 0.333...

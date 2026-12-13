@@ -22,6 +22,7 @@ CONTENT = ROOT / "content"
 POSTS = CONTENT / "posts"
 IMAGES = ROOT / "static" / "images"
 MANIFEST = ROOT / ".sync-posts.json"
+ALLOWED_SECTIONS = {"posts", "math"}
 
 
 def parse_scalar(value: str):
@@ -111,6 +112,7 @@ def render_post(data: dict, body: str, path: Path) -> str:
     lastmod = str(data.get("lastmod") or date)
     description = str(data.get("description") or "")
     tags = as_list(data.get("tags"))
+    aliases = as_list(data.get("aliases"))
     slug = slugify(str(data.get("slug") or title))
 
     lines = [
@@ -123,16 +125,13 @@ def render_post(data: dict, body: str, path: Path) -> str:
     ]
     for tag in tags:
         lines.append(f"  - {yaml_string(tag)}")
-    lines.extend(
-        [
-            "draft: false",
-            f"slug: {yaml_string(slug)}",
-            "---",
-            "",
-            body.strip(),
-            "",
-        ]
-    )
+    lines.append("draft: false")
+    lines.append(f"slug: {yaml_string(slug)}")
+    if aliases:
+        lines.append("aliases:")
+        for alias in aliases:
+            lines.append(f"  - {yaml_string(alias)}")
+    lines.extend(["---", "", body.strip(), ""])
     return "\n".join(lines)
 
 
@@ -185,12 +184,18 @@ def load_manifest() -> list[str]:
         data = json.loads(MANIFEST.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         return []
-    return [str(item) for item in data if str(item).strip()]
+    keys = []
+    for item in data:
+        key = str(item).strip()
+        if not key:
+            continue
+        keys.append(key if "/" in key else f"posts/{key}")
+    return keys
 
 
-def save_manifest(slugs: list[str]) -> None:
+def save_manifest(keys: list[str]) -> None:
     MANIFEST.write_text(
-        json.dumps(sorted(set(slugs)), ensure_ascii=False, indent=2) + "\n",
+        json.dumps(sorted(set(keys)), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -218,10 +223,10 @@ def sync(source: Path, check: bool) -> int:
     home_data, home_body = parse_front_matter(home_path.read_text(encoding="utf-8"))
     home_output = render_home(home_data, home_body)
 
-    old_slugs = load_manifest()
-    new_slugs: list[str] = []
+    old_keys = load_manifest()
+    new_keys: list[str] = []
     errors: list[str] = []
-    posts: list[tuple[str, str]] = []
+    posts: list[tuple[str, str, str]] = []
 
     for path in sorted(source.glob("*.md")):
         if path.name == "index.md" or path.name.startswith("."):
@@ -229,17 +234,22 @@ def sync(source: Path, check: bool) -> int:
         data, body = parse_front_matter(path.read_text(encoding="utf-8"))
         if data.get("publish") is not True:
             continue
+        section = str(data.get("section") or "posts").strip().lower()
+        if section not in ALLOWED_SECTIONS:
+            errors.append(f"{path.name}: unsupported section: {section}")
+            continue
         body = convert_attachment_paths(convert_images(body))
         remaining = re.findall(r"\[\[([^\]]+)\]\]", body)
         if remaining:
             errors.append(f"{path.name}: unresolved wikilinks: {', '.join(remaining)}")
             continue
         slug = slugify(str(data.get("slug") or data.get("title") or path.stem))
-        if slug in new_slugs:
-            errors.append(f"{path.name}: duplicate slug: {slug}")
+        key = f"{section}/{slug}"
+        if key in new_keys:
+            errors.append(f"{path.name}: duplicate slug in {section}: {slug}")
             continue
-        new_slugs.append(slug)
-        posts.append((slug, render_post(data, body, path)))
+        new_keys.append(key)
+        posts.append((section, slug, render_post(data, body, path)))
 
     if errors:
         for error in errors:
@@ -251,24 +261,24 @@ def sync(source: Path, check: bool) -> int:
         return 0
 
     CONTENT.mkdir(parents=True, exist_ok=True)
-    POSTS.mkdir(parents=True, exist_ok=True)
     (CONTENT / "_index.md").write_text(home_output, encoding="utf-8")
 
-    for slug in old_slugs:
-        if slug in new_slugs:
+    for key in old_keys:
+        if key in new_keys:
             continue
-        target = POSTS / slug
+        old_section, old_slug = key.split("/", 1)
+        target = CONTENT / old_section / old_slug
         if target.is_dir():
             shutil.rmtree(target)
         elif target.exists():
             target.unlink()
 
-    for slug, output in posts:
-        target = POSTS / slug
+    for section, slug, output in posts:
+        target = CONTENT / section / slug
         target.mkdir(parents=True, exist_ok=True)
         (target / "index.md").write_text(output, encoding="utf-8")
 
-    save_manifest(new_slugs)
+    save_manifest(new_keys)
     print(f"synced: {len(posts)} posts, {image_count} attachments")
     return 0
 
