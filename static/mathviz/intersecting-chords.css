@@ -1,0 +1,172 @@
+:root {
+  --ic-circle: #2f6d73;
+  --ic-ab: #b8642a;
+  --ic-cd: #7a5aa6;
+  --ic-p: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --ic-circle: #8fc7c3;
+  --ic-ab: #f0a46b;
+  --ic-cd: #b9a0e0;
+  --ic-p: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.ic-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ic-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ic-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.ic-circle {
+  fill: color-mix(in srgb, var(--ic-circle) 5%, transparent);
+  stroke: var(--ic-circle);
+  stroke-width: 2.5;
+}
+
+.ic-chord {
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.ic-chord-ab {
+  stroke: var(--ic-ab);
+}
+
+.ic-chord-cd {
+  stroke: var(--ic-cd);
+}
+
+.ic-seg {
+  stroke-width: 3;
+}
+
+.ic-seg-pa {
+  stroke: var(--ic-ab);
+}
+
+.ic-seg-pb {
+  stroke: var(--ic-ab);
+}
+
+.ic-seg-pc {
+  stroke: var(--ic-cd);
+}
+
+.ic-seg-pd {
+  stroke: var(--ic-cd);
+}
+
+.ic-point {
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.ic-point-a,
+.ic-point-b {
+  fill: var(--ic-ab);
+}
+
+.ic-point-c,
+.ic-point-d {
+  fill: var(--ic-cd);
+}
+
+.ic-point-p {
+  fill: var(--ic-p);
+}
+
+.ic-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.ic-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.ic-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.ic-controls input[type="range"] {
+  accent-color: var(--ic-cd);
+  width: 100%;
+}
+
+.ic-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ic-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.ic-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ic-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.ic-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ic-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .ic-app {
+    padding: 14px;
+  }
+}
