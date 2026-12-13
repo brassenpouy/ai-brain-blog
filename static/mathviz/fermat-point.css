@@ -1,0 +1,158 @@
+:root {
+  --fp-tri: #2f6d73;
+  --fp-p: #b8642a;
+  --fp-pa: #b8642a;
+  --fp-pb: #7a5aa6;
+  --fp-pc: #c2413a;
+  --fp-star: #3d7a4f;
+}
+
+:root[data-theme="dark"] {
+  --fp-tri: #8fc7c3;
+  --fp-p: #f0a46b;
+  --fp-pa: #f0a46b;
+  --fp-pb: #b9a0e0;
+  --fp-pc: #ef8b84;
+  --fp-star: #8fd19e;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.fp-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.fp-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fp-svg {
+  display: block;
+  height: auto;
+  touch-action: none;
+  width: 100%;
+}
+
+.fp-tri {
+  fill: color-mix(in srgb, var(--fp-tri) 7%, transparent);
+  stroke: var(--fp-tri);
+  stroke-width: 2.5;
+}
+
+.fp-seg {
+  stroke-linecap: round;
+  stroke-width: 3.5;
+}
+
+.fp-seg-pa {
+  stroke: var(--fp-pa);
+}
+
+.fp-seg-pb {
+  stroke: var(--fp-pb);
+}
+
+.fp-seg-pc {
+  stroke: var(--fp-pc);
+}
+
+.fp-point-p {
+  cursor: grab;
+  fill: var(--fp-p);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.fp-point-p:active {
+  cursor: grabbing;
+}
+
+.fp-star {
+  fill: var(--fp-star);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.fp-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  pointer-events: none;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.fp-hint {
+  color: var(--secondary);
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+.fp-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 6px 0 0;
+}
+
+.fp-readout[data-min="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.fp-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.fp-toggle {
+  align-items: center;
+  color: var(--secondary);
+  display: inline-flex;
+  font-size: 12px;
+  gap: 7px;
+}
+
+.fp-toggle input {
+  accent-color: var(--fp-star);
+}
+
+.fp-controls button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.fp-controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fp-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .fp-app {
+    padding: 14px;
+  }
+}
