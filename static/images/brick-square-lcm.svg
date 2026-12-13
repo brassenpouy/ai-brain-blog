@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 470" role="img" aria-labelledby="title desc">
   <title id="title">24 cm × 16 cm 的砖铺成 48 cm × 48 cm 的正方形</title>
   <desc id="desc">正方形被分成 2 列、3 行，共 6 块长方形砖。每块砖宽 24 cm、高 16 cm，正方形边长 48 cm。</desc>
-  <rect width="480" height="440" fill="#f8f7f4"/>
+  <rect width="480" height="470" fill="#f8f7f4"/>
   <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
     <text x="24" y="32" font-size="18" font-weight="700" fill="#202326">24 cm × 16 cm 的砖，铺成 48 cm × 48 cm</text>
     <text x="24" y="55" font-size="13" fill="#6a6e72">2 列 × 3 行 = 6 块</text>
@@ -29,6 +29,6 @@
       <text x="150" y="344" font-size="13" fill="#6a6e72" text-anchor="middle">48 cm</text>
     </g>
 
-    <text x="24" y="420" font-size="12" fill="#6a6e72">边长取 24 和 16 的最小公倍数；面积相等说明没有空隙。</text>
+    <text x="24" y="460" font-size="12" fill="#6a6e72">边长取 24 和 16 的最小公倍数；面积相等说明没有空隙。</text>
   </g>
 </svg>
