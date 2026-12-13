@@ -1,0 +1,85 @@
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.ie-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ie-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ie-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.ie-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.ie-tick {
+  fill: var(--secondary);
+  font-size: 12px;
+}
+
+.ie-axis-label {
+  fill: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ie-line {
+  stroke: var(--accent);
+  stroke-dasharray: 5 5;
+  stroke-width: 1.5;
+}
+
+.ie-point {
+  fill: var(--secondary);
+  opacity: 0.6;
+  stroke: var(--theme);
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+
+.ie-point:hover,
+.ie-point:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.ie-point.is-solution {
+  fill: var(--accent);
+  opacity: 1;
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.ie-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+  min-height: 1.7em;
+}
+
+.ie-readout[data-solution="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .ie-app {
+    padding: 14px;
+  }
+}
