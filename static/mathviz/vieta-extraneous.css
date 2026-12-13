@@ -1,0 +1,134 @@
+:root {
+  --veq-curve: #2f6d73;
+  --veq-root: #b8642a;
+}
+
+:root[data-theme="dark"] {
+  --veq-curve: #8fc7c3;
+  --veq-root: #f0a46b;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.veq-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.veq-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.veq-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.veq-axis {
+  stroke: var(--primary);
+  stroke-width: 1.2;
+}
+
+.veq-curve {
+  fill: none;
+  stroke: var(--veq-curve);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.veq-root {
+  fill: var(--veq-root);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.veq-label {
+  fill: var(--veq-root);
+  font-size: 13px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.veq-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.veq-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.veq-controls input[type="range"] {
+  accent-color: var(--veq-root);
+  width: 100%;
+}
+
+.veq-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.veq-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.veq-readout[data-hit="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.veq-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.veq-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.veq-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.veq-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .veq-app {
+    padding: 14px;
+  }
+}
