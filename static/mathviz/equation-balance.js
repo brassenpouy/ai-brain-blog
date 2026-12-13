@@ -8,6 +8,16 @@
     return Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
   };
 
+  const term = (coef) => {
+    if (coef === 1) {
+      return "x";
+    }
+    if (coef === -1) {
+      return "-x";
+    }
+    return `${coef}x`;
+  };
+
   const template = `
     <div class="eq-equation" id="eq-equation"></div>
     <div class="eq-status" id="eq-status" aria-live="polite"></div>
@@ -31,24 +41,27 @@
         <input id="eq-x" type="range" min="0" max="10" step="1" value="0">
         <output id="eq-x-out">0</output>
       </label>
-      <label>a
-        <input id="eq-a" type="number" inputmode="numeric" min="1" max="5" step="1" value="2">
+      <label>左 x 系数
+        <input id="eq-a" type="number" inputmode="numeric" min="0" max="5" step="1" value="3">
       </label>
-      <label>b
-        <input id="eq-b" type="number" inputmode="numeric" min="0" max="12" step="1" value="3">
+      <label>左常数
+        <input id="eq-b" type="number" inputmode="numeric" min="0" max="12" step="1" value="5">
       </label>
-      <label>c
-        <input id="eq-c" type="number" inputmode="numeric" min="1" max="30" step="1" value="11">
+      <label>右 x 系数
+        <input id="eq-c" type="number" inputmode="numeric" min="0" max="5" step="1" value="2">
+      </label>
+      <label>右常数
+        <input id="eq-d" type="number" inputmode="numeric" min="0" max="12" step="1" value="9">
       </label>
     </div>
     <div class="eq-steps" id="eq-steps"></div>
     <div class="eq-presets" role="group" aria-label="示例">
-      <button type="button" data-preset="two">2x + 3 = 11</button>
-      <button type="button" data-preset="three">3x + 2 = 14</button>
-      <button type="button" data-preset="four">4x + 5 = 17</button>
-      <button type="button" data-preset="one">x + 4 = 9</button>
+      <button type="button" data-preset="three-two">3x + 5 = 2x + 9</button>
+      <button type="button" data-preset="two-one">2x + 3 = x + 7</button>
+      <button type="button" data-preset="one-two">x + 4 = 2x + 1</button>
+      <button type="button" data-preset="four-two">4x + 1 = 2x + 9</button>
     </div>
-    <p class="eq-hint">天平的左右盘表示等号两边。对两边做同样的操作，天平仍然平衡。</p>
+    <p class="eq-hint">移项的本质是等式两边同加或同减；合并同类项是把 x 项和常数分别合并。</p>
   `;
 
   const init = (root) => {
@@ -64,6 +77,7 @@
       a: $("#eq-a"),
       b: $("#eq-b"),
       c: $("#eq-c"),
+      d: $("#eq-d"),
     };
     const beam = $("#eq-beam");
 
@@ -95,64 +109,89 @@
       }
     };
 
+    const expr = (coef, constant) => {
+      const xPart = coef === 0 ? "" : term(coef);
+      const cPart = constant === 0 ? "" : String(constant);
+      if (!xPart) {
+        return cPart || "0";
+      }
+      if (!cPart) {
+        return xPart;
+      }
+      return `${xPart} + ${cPart}`;
+    };
+
     const update = () => {
       const x = read(inputs.x, 0, 10, 0);
-      const a = read(inputs.a, 1, 5, 2);
-      const b = read(inputs.b, 0, 12, 3);
-      const c = read(inputs.c, 1, 30, 11);
+      const a = read(inputs.a, 0, 5, 3);
+      const b = read(inputs.b, 0, 12, 5);
+      const c = read(inputs.c, 0, 5, 2);
+      const d = read(inputs.d, 0, 12, 9);
 
       inputs.x.value = String(x);
       inputs.a.value = String(a);
       inputs.b.value = String(b);
       inputs.c.value = String(c);
+      inputs.d.value = String(d);
       $("#eq-x-out").textContent = String(x);
 
       const left = a * x + b;
-      const right = c;
+      const right = c * x + d;
       const balanced = left === right;
+      const leftExpr = expr(a, b);
+      const rightExpr = expr(c, d);
 
-      const term = a === 1 ? "x" : `${a}x`;
-      const leftExpr = b ? `${term} + ${b}` : term;
-      $("#eq-equation").textContent = `${leftExpr} = ${c}`;
-
+      $("#eq-equation").textContent = `${leftExpr} = ${rightExpr}`;
       renderItems($("#eq-left-items"), a, b);
-      renderItems($("#eq-right-items"), 0, c);
-
+      renderItems($("#eq-right-items"), c, d);
       $("#eq-left-total").textContent = `${a}×${x} + ${b} = ${left}`;
-      $("#eq-right-total").textContent = String(right);
+      $("#eq-right-total").textContent = `${c}×${x} + ${d} = ${right}`;
 
-      const solution = (c - b) / a;
-      const exact =
-        Number.isInteger(solution)
-          ? format(solution)
-          : `${c - b}/${a} ≈ ${format(solution)}`;
-
+      const coef = a - c;
+      const constant = d - b;
       let status;
-      if (balanced) {
-        status = `平衡：x = ${x} 是方程的解。`;
-      } else if (solution < 0) {
-        status = `未平衡。这个方程的解是 ${exact}，是负数；当前 x 滑块只演示非负值。`;
-      } else if (!Number.isInteger(solution)) {
-        status = `未平衡。精确解是 ${exact}，不是整数；当前 x 滑块只能取整数。`;
-      } else if (solution > 10) {
-        status = `未平衡。解是 x = ${solution}，超出了当前滑块的取值范围。`;
+
+      if (coef === 0) {
+        status =
+          constant === 0
+            ? "两边完全一样：x 取任意值都平衡，这是恒等式。"
+            : "x 项抵消后，两边常数不同：这个方程无解。";
       } else {
-        status = `未平衡：${left > right ? "左边重" : "右边重"}。试把 x 调到 ${solution}。`;
+        const solution = constant / coef;
+        const exact = Number.isInteger(solution)
+          ? String(solution)
+          : `${constant}/${coef} ≈ ${format(solution)}`;
+
+        if (balanced) {
+          status = `平衡：x = ${x} 是方程的解。`;
+        } else if (solution < 0) {
+          status = `未平衡。解是 ${exact}，是负数；当前 x 滑块只演示非负值。`;
+        } else if (!Number.isInteger(solution)) {
+          status = `未平衡。精确解是 ${exact}，不是整数；当前 x 滑块只能取整数。`;
+        } else if (solution > 10) {
+          status = `未平衡。解是 x = ${solution}，超出了当前滑块的取值范围。`;
+        } else {
+          status = `未平衡：${left > right ? "左边重" : "右边重"}。试把 x 调到 ${solution}。`;
+        }
       }
+
       $("#eq-status").textContent = status;
       $("#eq-status").dataset.balanced = balanced ? "true" : "false";
 
       const diff = clamp((right - left) * 3, -9, 9);
       beam.style.setProperty("--eq-tilt", `${diff}deg`);
 
-      const steps = [`${leftExpr} = ${c}`];
-      if (b > 0) {
-        steps.push(`${term} = ${c} - ${b} = ${c - b}`);
-      }
-      if (a === 1) {
-        steps.push(`x = ${c - b}`);
+      const steps = [`${leftExpr} = ${rightExpr}`];
+      steps.push(`移项：${term(a)} - ${term(c)} = ${d} - ${b}`);
+      steps.push(`合并同类项：(${a} - ${c})x = ${d} - ${b}`);
+      if (coef === 0) {
+        steps.push(constant === 0 ? "0 = 0，恒等式" : `0 = ${constant}，无解`);
+      } else if (coef === 1) {
+        steps.push(`x = ${format(constant)}`);
+      } else if (coef === -1) {
+        steps.push(`x = ${format(-constant)}`);
       } else {
-        steps.push(`x = ${c - b} ÷ ${a} = ${exact}`);
+        steps.push(`x = ${constant} / ${coef} = ${format(constant / coef)}`);
       }
       $("#eq-steps").innerHTML = steps.map((step) => `<p>${step}</p>`).join("");
     };
@@ -163,10 +202,10 @@
     });
 
     const presets = {
-      two: [4, 2, 3, 11],
-      three: [4, 3, 2, 14],
-      four: [3, 4, 5, 17],
-      one: [5, 1, 4, 9],
+      "three-two": [4, 3, 5, 2, 9],
+      "two-one": [4, 2, 3, 1, 7],
+      "one-two": [3, 1, 4, 2, 1],
+      "four-two": [4, 4, 1, 2, 9],
     };
 
     root.querySelectorAll("[data-preset]").forEach((button) => {
@@ -175,8 +214,13 @@
         if (!preset) {
           return;
         }
-        [inputs.x.value, inputs.a.value, inputs.b.value, inputs.c.value] =
-          preset.map(String);
+        [
+          inputs.x.value,
+          inputs.a.value,
+          inputs.b.value,
+          inputs.c.value,
+          inputs.d.value,
+        ] = preset.map(String);
         update();
       });
     });

@@ -117,6 +117,12 @@
   width: 28px;
 }
 
+.eq-right .eq-x {
+  background: color-mix(in srgb, var(--eq-c) 12%, transparent);
+  border-color: var(--eq-c);
+  color: var(--eq-c);
+}
+
 .eq-unit {
   background: var(--eq-b);
   border-radius: 2px;
