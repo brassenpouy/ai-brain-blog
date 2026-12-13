@@ -1,0 +1,167 @@
+:root {
+  --rf-rect: #2f6d73;
+  --rf-crease: #b8642a;
+  --rf-f: #7a5aa6;
+}
+
+:root[data-theme="dark"] {
+  --rf-rect: #8fc7c3;
+  --rf-crease: #f0a46b;
+  --rf-f: #b9a0e0;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.rf-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.rf-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rf-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.rf-rect {
+  fill: color-mix(in srgb, var(--rf-rect) 7%, transparent);
+  stroke: var(--rf-rect);
+  stroke-width: 2.5;
+}
+
+.rf-tri-abe {
+  fill: color-mix(in srgb, var(--rf-crease) 10%, transparent);
+}
+
+.rf-tri-afe {
+  fill: color-mix(in srgb, var(--rf-f) 10%, transparent);
+}
+
+.rf-crease {
+  stroke: var(--rf-crease);
+  stroke-width: 3;
+}
+
+.rf-seg {
+  stroke-width: 3;
+}
+
+.rf-seg-af {
+  stroke: var(--rf-crease);
+}
+
+.rf-seg-ef {
+  stroke: var(--rf-f);
+}
+
+.rf-seg-bf {
+  stroke: var(--rf-f);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+}
+
+.rf-point {
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.rf-point-e {
+  fill: var(--rf-crease);
+}
+
+.rf-point-f {
+  fill: var(--rf-f);
+}
+
+.rf-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.rf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.rf-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.rf-controls input[type="range"] {
+  accent-color: var(--rf-crease);
+  width: 100%;
+}
+
+.rf-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.rf-readout[data-oncd="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rf-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rf-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.rf-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rf-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .rf-app {
+    padding: 14px;
+  }
+}
