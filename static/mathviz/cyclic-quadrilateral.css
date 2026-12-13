@@ -1,0 +1,100 @@
+:root {
+  --cy-circle: #2f6d73;
+  --cy-point: #b8642a;
+}
+
+:root[data-theme="dark"] {
+  --cy-circle: #8fc7c3;
+  --cy-point: #f0a46b;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.cy-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.cy-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cy-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.cy-circle {
+  fill: color-mix(in srgb, var(--cy-circle) 4%, transparent);
+  stroke: var(--cy-circle);
+  stroke-width: 2;
+}
+
+.cy-quad {
+  fill: color-mix(in srgb, var(--cy-circle) 6%, transparent);
+  stroke: var(--cy-circle);
+  stroke-width: 2.5;
+}
+
+.cy-point {
+  fill: var(--cy-point);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.cy-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.cy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.cy-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.cy-controls input[type="range"] {
+  accent-color: var(--cy-point);
+  width: 100%;
+}
+
+.cy-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cy-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 720px) {
+  .cy-app {
+    padding: 14px;
+  }
+}
