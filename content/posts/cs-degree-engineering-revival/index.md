@@ -2,7 +2,7 @@
 title: "CS 学位降温，工程专业回暖"
 date: "2026-12-07"
 lastmod: "2026-12-13T13:58:00+08:00"
-description: "John Crickett 的帖子给出 CS 与 EE/ME 的招生变化。四个百分比没有出处，先看它们统计的是什么，再谈 AI 和就业。"
+description: "John Crickett 说 CS 招生在降、EE/ME 在升。帖子没给数据来源，这四个百分比得先打个问号。"
 tags:
   - "教育"
   - "CS"
