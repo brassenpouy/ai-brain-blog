@@ -87,8 +87,14 @@
       labelB.setAttribute("x", OX - 22);
       labelB.setAttribute("y", (OY + ty) / 2 + 5);
       labelB.textContent = `b = ${b}`;
-      labelC.setAttribute("x", (bx + tx) / 2 + 18);
-      labelC.setAttribute("y", (by + ty) / 2 - 8);
+      const mx = (bx + tx) / 2;
+      const my = (by + ty) / 2;
+      const dx = bx - tx;
+      const dy = by - ty;
+      const len = Math.hypot(dx, dy) || 1;
+      const offset = 52;
+      labelC.setAttribute("x", mx + (dy / len) * offset);
+      labelC.setAttribute("y", my - (dx / len) * offset + 5);
       labelC.textContent = `c = ${format(c)}`;
 
       const readout = root.querySelector("#rt-readout");

@@ -45,6 +45,10 @@
 .rt-label {
   font-size: 13px;
   font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
 }
 
 .rt-label-a {
