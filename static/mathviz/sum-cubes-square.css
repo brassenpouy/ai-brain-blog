@@ -1,0 +1,110 @@
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.cs-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.cs-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cs-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.cs-layer {
+  stroke-linejoin: round;
+}
+
+.cs-border {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.cs-layer-label {
+  fill: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.cs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.cs-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.cs-controls input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+}
+
+.cs-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.cs-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cs-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.cs-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cs-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .cs-app {
+    padding: 14px;
+  }
+}
