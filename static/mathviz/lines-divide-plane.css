@@ -1,0 +1,125 @@
+:root {
+  --ld-line: #2f6d73;
+  --ld-last: #b8642a;
+  --ld-dot: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --ld-line: #8fc7c3;
+  --ld-last: #f0a46b;
+  --ld-dot: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.ld-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ld-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ld-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.ld-bg {
+  fill: color-mix(in srgb, var(--ld-line) 4%, transparent);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.ld-line {
+  stroke: var(--ld-line);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.ld-line.ld-last {
+  stroke: var(--ld-last);
+  stroke-width: 3;
+}
+
+.ld-dot {
+  fill: var(--ld-dot);
+  stroke: var(--theme);
+  stroke-width: 1.5;
+}
+
+.ld-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.ld-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.ld-controls input[type="range"] {
+  accent-color: var(--ld-last);
+  width: 100%;
+}
+
+.ld-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ld-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.ld-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ld-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.ld-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ld-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .ld-app {
+    padding: 14px;
+  }
+}
