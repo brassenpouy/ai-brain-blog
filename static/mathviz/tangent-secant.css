@@ -1,0 +1,160 @@
+:root {
+  --ts-circle: #2f6d73;
+  --ts-tangent: #b8642a;
+  --ts-secant: #7a5aa6;
+  --ts-p: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --ts-circle: #8fc7c3;
+  --ts-tangent: #f0a46b;
+  --ts-secant: #b9a0e0;
+  --ts-p: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.ts-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ts-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ts-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.ts-circle {
+  fill: color-mix(in srgb, var(--ts-circle) 5%, transparent);
+  stroke: var(--ts-circle);
+  stroke-width: 2.5;
+}
+
+.ts-tangent {
+  stroke: var(--ts-tangent);
+  stroke-width: 3;
+}
+
+.ts-secant {
+  stroke: var(--ts-secant);
+  stroke-width: 2.5;
+}
+
+.ts-seg {
+  stroke-width: 3;
+}
+
+.ts-seg-pa {
+  stroke: var(--ts-tangent);
+}
+
+.ts-seg-pc {
+  stroke: var(--ts-secant);
+}
+
+.ts-point {
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.ts-point-p {
+  fill: var(--ts-p);
+}
+
+.ts-point-a {
+  fill: var(--ts-tangent);
+}
+
+.ts-point-c,
+.ts-point-d {
+  fill: var(--ts-secant);
+}
+
+.ts-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.ts-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.ts-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.ts-controls input[type="range"] {
+  accent-color: var(--ts-secant);
+  width: 100%;
+}
+
+.ts-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.ts-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ts-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.ts-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ts-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .ts-app {
+    padding: 14px;
+  }
+}
