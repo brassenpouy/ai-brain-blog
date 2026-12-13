@@ -13,7 +13,7 @@ draft: false
 slug: "cs-degree-engineering-revival"
 ---
 
-12 月 7 日，John Crickett（[@johncrickett](https://x.com/johncrickett)）发帖称，CS 招生在下降，EE 和 ME 在回升。他给出的数字是：
+12 月 7 日，John Crickett（[@johncrickett](https://x.com/johncrickett)）发了条帖子，说 CS 招生在降，EE 和 ME 在升。他给的数字是：
 
 | 指标 | 帖子说法 |
 |---|---|
@@ -22,40 +22,32 @@ slug: "cs-degree-engineering-revival"
 | 美国 EE | 2024 年春到 2026 年春增长 26.1% |
 | 美国 ME | 同期增长 20.8% |
 
-帖子没有给出来源。这些数字只能先作为业内观察，不能当成统计结论。
+截图里没有出处。四个百分比要先打问号。
 
 ## 四个数字说的不是一回事
 
-美国常用 IPEDS 的秋季入学统计，英国常用 UCAS 的申请数据。一个统计已经入学的学生，一个统计递交申请的人，两者不能直接对比。CS 的范围也不统一：有的学校把 CS 放在工程学院，有的放在文理学院，计算机工程、信息科学、数据科学又是另外的专业。
+美国常用 IPEDS 的秋季入学，英国常用 UCAS 的申请数据。一个数的是已经入学的人，一个数的是递申请的人，不能直接放在一起比。CS 的范围也不统一：有的学校把它放在工程学院，有的放在文理学院；计算机工程、信息科学、数据科学又是另外的专业。
 
-EE/ME 的增长还要看基数。这两个专业的规模小于 CS，涨 20% 不等于绝对人数能补上 CS 的下降。2024 年春到 2026 年春只有两年，学费、学贷、国际学生签证、18 岁人口和疫情后的回调都会影响曲线。CS 在 2010 年代扩招过快，当前的下降也可能包含均值回归。
+EE/ME 还要看基数。这两个专业比 CS 小，涨 20% 不等于绝对人数能补上 CS 的下降。2024 年春到 2026 年春只有两年，学费、学贷、签证、18 岁人口和疫情后的回调都会影响曲线。CS 在 2010 年代扩招得厉害，现在的下降里，可能有一部分只是往回走。
 
-可以对照这些公开资料：
+想自己核对，可以看 [IPEDS](https://nces.ed.gov/ipeds/) 和 [NSC](https://nscresearchcenter.org/current-term-enrollment-estimates/) 的入学统计、[CRA 的 Taulbee Survey](https://cra.org/resources/taulbee-survey/)、[UCAS 的申请数据](https://www.ucas.com/data-and-analysis/undergraduate-statistics-and-reports)、[ASEE 的 Engineering by the Numbers](https://ira.asee.org/engineering-by-the-numbers/)，以及 [BLS 的就业展望](https://www.bls.gov/ooh/)。这几家的统计范围、更新时间和专业分类都不一样，放在一起之前，先确认它们数的是同一件事。
 
-- 美国入学：[IPEDS](https://nces.ed.gov/ipeds/)、[National Student Clearinghouse Research Center](https://nscresearchcenter.org/current-term-enrollment-estimates/)
-- 美国 CS 专业数据：[CRA Taulbee Survey](https://cra.org/resources/taulbee-survey/)
-- 英国申请：[UCAS undergraduate statistics](https://www.ucas.com/data-and-analysis/undergraduate-statistics-and-reports)
-- 美国工程专业：[ASEE Engineering by the Numbers](https://ira.asee.org/engineering-by-the-numbers/)
-- 就业前景：[BLS Occupational Outlook Handbook](https://www.bls.gov/ooh/)
+## CS 的降温，不只是 AI
 
-这些资料的统计范围、更新时间和专业分类都不一样。把四个百分比放在一起之前，先确认它们统计的是同一件事。
+2022 年之后，科技公司裁员、招聘放缓，LLM 又能写代码，学生对软件岗位的预期自然会变。招生对就业市场有滞后：学生看到的是两年前的招聘，学校收到的是今年的申请。
 
-## CS 为什么降温
+LLM 的影响也不是单向的。它压缩了一部分初级编码任务，也降低了软件生产成本、可能增加软件需求。只看招生数据，判断不了岗位是在减少，还是岗位结构在变。
 
-2022 年之后，科技公司裁员、招聘放缓；LLM 能写代码的叙事又降低了部分学生对软件岗位的预期。招生对就业市场有滞后：学生看到的是两年前的招聘，学校收到的是今年的申请。
+## 工程回暖，AI 基建是推手
 
-LLM 的影响可能是双向的。它压缩了一部分初级编码任务，也降低了软件生产成本、可能增加软件需求。仅凭招生数据，无法判断岗位是减少，还是岗位结构发生了变化。
+AI 数据中心要用电、要散热、要芯片、要服务器，这些投资会落到电力、暖通、半导体、封装和网络设备上。芯片制造、机器人、国防也在扩张。这些岗位更偏物理，扩产周期长，受 LLM 的直接冲击小一些。
 
-## EE/ME 为什么回暖
+但 EE/ME 同样有周期。半导体资本开支、利率、制造业投资都会波动，招生基数又小。20% 的增长，放在小基数上，更像是对前几年一边倒押注软件的一次回调，而不是整个就业市场转向。
 
-AI 数据中心的资本开支带动了电力、散热、芯片、封装、网络和服务器；芯片制造、机器人、国防也在扩张。这些岗位更偏物理，扩产周期长，受 LLM 的直接冲击较小。
+## 选专业别只看今年的曲线
 
-但 EE/ME 同样有周期。半导体资本开支、利率、制造业投资都会波动，招生基数又小。20% 的增长更像对前几年过度偏向软件的一种修正，而不是整个就业市场转向。
+专业有周期，追热门从来都有风险。CS 不会消失，软件还在渗透各个行业，但“读 CS 等于高薪”的线性预期已经不成立。EE/ME 的回暖也不是保证，硬件和制造业同样有周期。
 
-## 选专业时看什么
+如果让我给建议，我会先看三件事：基础能力能不能迁移，比如数学、物理、系统、编程、调试和写作；你愿不愿意持续学；有没有拿得出手的项目。实习、开源、实验室和工程项目，比招生曲线更能说明你在这个方向能不能站住。
 
-专业热度会变，追热门有风险。CS 不会消失，软件仍在渗透各行业，但“读 CS 等于高薪”的线性预期不成立。EE/ME 的回暖也不是保证，硬件和制造业的周期同样存在。
-
-更稳的判断看三点：基础能力能否迁移，比如数学、物理、系统、编程、调试和写作；你能否持续学习；有没有真实项目。实习、开源、实验室和工程项目，比招生曲线更能说明你在这个方向能不能站住。
-
-这四个百分比没有出处，只能说明学生的选择在变，不能说明就业市场已经转向。CS 从过热回到正常，EE/ME 从低谷回升；两边都有周期。
+如果一定要从这组数字里拿一个结论，那就是：CS 不再是闭眼选的热门，EE/ME 也不是避风港。选哪个，最后还是看你愿意在哪类问题上花时间。
