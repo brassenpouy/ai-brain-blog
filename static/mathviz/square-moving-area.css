@@ -1,0 +1,172 @@
+:root {
+  --sp-square: #2f6d73;
+  --sp-tri: #b8642a;
+  --sp-graph: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --sp-square: #8fc7c3;
+  --sp-tri: #f0a46b;
+  --sp-graph: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.sp-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.sp-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sp-graph-stage {
+  margin-top: 10px;
+}
+
+.sp-svg,
+.sp-graph {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.sp-square {
+  fill: color-mix(in srgb, var(--sp-square) 7%, transparent);
+  stroke: var(--sp-square);
+  stroke-width: 2.5;
+}
+
+.sp-tri {
+  fill: color-mix(in srgb, var(--sp-tri) 15%, transparent);
+}
+
+.sp-seg {
+  stroke: var(--sp-tri);
+  stroke-width: 2.5;
+}
+
+.sp-point {
+  fill: var(--sp-tri);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.sp-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.sp-axis {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+
+.sp-curve {
+  fill: none;
+  stroke: var(--sp-graph);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.sp-graph-dot {
+  fill: var(--sp-graph);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.sp-graph-min {
+  fill: var(--sp-graph);
+  opacity: 0.5;
+}
+
+.sp-graph-label {
+  fill: var(--secondary);
+  font-size: 12px;
+}
+
+.sp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.sp-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.sp-controls input[type="range"] {
+  accent-color: var(--sp-tri);
+  width: 100%;
+}
+
+.sp-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.sp-readout[data-min="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sp-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.sp-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sp-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .sp-app {
+    padding: 14px;
+  }
+}
