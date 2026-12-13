@@ -1,0 +1,119 @@
+:root {
+  --fe-accent: #2f6d73;
+}
+
+:root[data-theme="dark"] {
+  --fe-accent: #8fc7c3;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.fe-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.fe-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.fe-counter {
+  color: var(--secondary);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.fe-equation {
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.fe-note {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px auto 0;
+  max-width: 560px;
+}
+
+.fe-controls {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.fe-controls input[type="range"] {
+  accent-color: var(--fe-accent);
+  flex: 1;
+}
+
+.fe-controls button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.fe-controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fe-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fe-steps {
+  color: var(--secondary);
+  display: grid;
+  gap: 4px;
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+
+.fe-steps li {
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.fe-steps li.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .fe-app {
+    padding: 14px;
+  }
+
+  .fe-equation {
+    font-size: 20px;
+  }
+
+  .fe-controls {
+    flex-wrap: wrap;
+  }
+
+  .fe-controls input[type="range"] {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
