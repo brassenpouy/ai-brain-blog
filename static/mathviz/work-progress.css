@@ -1,0 +1,156 @@
+:root {
+  --wp-a: #2f6d73;
+  --wp-b: #b8642a;
+}
+
+:root[data-theme="dark"] {
+  --wp-a: #8fc7c3;
+  --wp-b: #f0a46b;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.wp-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.wp-head {
+  align-items: baseline;
+  color: var(--secondary);
+  display: flex;
+  font-size: 12px;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.wp-head strong {
+  color: var(--primary);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-track {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  height: 34px;
+  overflow: hidden;
+}
+
+.wp-seg {
+  height: 100%;
+  transition: width 160ms ease;
+}
+
+.wp-base {
+  background: color-mix(in srgb, var(--wp-a) 35%, transparent);
+  border-right: 1px solid var(--border);
+}
+
+.wp-coop {
+  background: color-mix(in srgb, var(--wp-b) 35%, transparent);
+}
+
+.wp-legend {
+  color: var(--secondary);
+  display: flex;
+  font-size: 12px;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.wp-legend-a::before,
+.wp-legend-b::before {
+  border-radius: 2px;
+  content: "";
+  display: inline-block;
+  height: 8px;
+  margin-right: 5px;
+  width: 8px;
+}
+
+.wp-legend-a::before {
+  background: var(--wp-a);
+}
+
+.wp-legend-b::before {
+  background: var(--wp-b);
+}
+
+.wp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.wp-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.wp-controls input[type="range"] {
+  accent-color: var(--wp-b);
+  width: 100%;
+}
+
+.wp-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.wp-readout[data-done="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.wp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wp-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.wp-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wp-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .wp-app {
+    padding: 14px;
+  }
+}
