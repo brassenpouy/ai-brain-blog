@@ -1,0 +1,142 @@
+:root {
+  --ve-tri: #2f6d73;
+  --ve-p: #b8642a;
+  --ve-foot: #7a5aa6;
+  --ve-perp: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --ve-tri: #8fc7c3;
+  --ve-p: #f0a46b;
+  --ve-foot: #b9a0e0;
+  --ve-perp: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.ve-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ve-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ve-svg {
+  display: block;
+  height: auto;
+  touch-action: none;
+  width: 100%;
+}
+
+.ve-tri,
+.ve-perp,
+.ve-foot,
+.ve-label,
+.ve-value {
+  pointer-events: none;
+}
+
+.ve-tri {
+  fill: color-mix(in srgb, var(--ve-tri) 7%, transparent);
+  stroke: var(--ve-tri);
+  stroke-width: 2.5;
+}
+
+.ve-perp {
+  stroke: var(--ve-perp);
+  stroke-dasharray: 5 4;
+  stroke-width: 3;
+}
+
+.ve-foot {
+  fill: var(--ve-foot);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.ve-point-p {
+  cursor: grab;
+  fill: var(--ve-p);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.ve-point-p:active {
+  cursor: grabbing;
+}
+
+.ve-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.ve-value {
+  fill: var(--ve-perp);
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.ve-hint {
+  color: var(--secondary);
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+.ve-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 6px 0 0;
+}
+
+.ve-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ve-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.ve-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ve-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .ve-app {
+    padding: 14px;
+  }
+}
