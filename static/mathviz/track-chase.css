@@ -1,0 +1,147 @@
+:root {
+  --tc-a: #2f6d73;
+  --tc-b: #b8642a;
+}
+
+:root[data-theme="dark"] {
+  --tc-a: #8fc7c3;
+  --tc-b: #f0a46b;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.tc-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.tc-stage {
+  margin: 0 auto;
+  max-width: 460px;
+}
+
+.tc-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.tc-track {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 10;
+}
+
+.tc-inner {
+  fill: none;
+  stroke: var(--border);
+  stroke-dasharray: 4 6;
+  stroke-width: 1;
+}
+
+.tc-start {
+  stroke: var(--secondary);
+  stroke-width: 2;
+}
+
+.tc-runner {
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.tc-a {
+  fill: var(--tc-a);
+}
+
+.tc-b {
+  fill: var(--tc-b);
+}
+
+.tc-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tc-label-a {
+  fill: var(--tc-a);
+}
+
+.tc-label-b {
+  fill: var(--tc-b);
+}
+
+.tc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.tc-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.tc-controls input[type="range"] {
+  accent-color: var(--tc-a);
+  width: 100%;
+}
+
+.tc-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.tc-readout[data-caught="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tc-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.tc-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tc-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .tc-app {
+    padding: 14px;
+  }
+}
