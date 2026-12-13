@@ -1,0 +1,132 @@
+:root {
+  --dt-board: #2f6d73;
+  --dt-vertical: #b8642a;
+  --dt-horizontal: #7a5aa6;
+}
+
+:root[data-theme="dark"] {
+  --dt-board: #8fc7c3;
+  --dt-vertical: #f0a46b;
+  --dt-horizontal: #b9a0e0;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.dt-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.dt-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dt-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.dt-board {
+  fill: color-mix(in srgb, var(--dt-board) 6%, transparent);
+  stroke: var(--dt-board);
+  stroke-width: 2.5;
+}
+
+.dt-grid {
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.dt-domino {
+  stroke-width: 2;
+}
+
+.dt-vertical {
+  fill: color-mix(in srgb, var(--dt-vertical) 26%, transparent);
+  stroke: var(--dt-vertical);
+}
+
+.dt-horizontal {
+  fill: color-mix(in srgb, var(--dt-horizontal) 22%, transparent);
+  stroke: var(--dt-horizontal);
+}
+
+.dt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.dt-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.dt-controls input[type="range"] {
+  accent-color: var(--dt-vertical);
+  width: 100%;
+}
+
+.dt-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.dt-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dt-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.dt-presets button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dt-presets button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.dt-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .dt-app {
+    padding: 14px;
+  }
+}
