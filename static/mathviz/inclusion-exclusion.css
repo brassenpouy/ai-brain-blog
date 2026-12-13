@@ -65,6 +65,10 @@
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
 }
 
 .iex-controls {

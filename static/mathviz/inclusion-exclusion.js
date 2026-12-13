@@ -60,13 +60,13 @@
     });
 
     const positions = {
-      onlyA: [235, 230],
-      onlyB: [485, 230],
-      onlyC: [360, 390],
-      ab: [360, 185],
-      ac: [285, 315],
-      bc: [435, 315],
-      abc: [360, 280],
+      onlyA: [222, 199],
+      onlyB: [498, 199],
+      onlyC: [360, 435],
+      ab: [360, 160],
+      ac: [260, 333],
+      bc: [460, 333],
+      abc: [360, 275],
     };
     const fields = {};
     Object.entries(positions).forEach(([key, [x, y]]) => {
