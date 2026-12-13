@@ -1,0 +1,233 @@
+:root {
+  --sa-square: #2f6d73;
+  --sa-be: #b8642a;
+  --sa-df: #7a5aa6;
+  --sa-ef: #c2413a;
+  --sa-rot: #3d7a4f;
+}
+
+:root[data-theme="dark"] {
+  --sa-square: #8fc7c3;
+  --sa-be: #f0a46b;
+  --sa-df: #b9a0e0;
+  --sa-ef: #ef8b84;
+  --sa-rot: #8fd19e;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.sa-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.sa-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sa-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.sa-square {
+  fill: color-mix(in srgb, var(--sa-square) 7%, transparent);
+  stroke: var(--sa-square);
+  stroke-width: 2.5;
+}
+
+.sa-tri-abe {
+  fill: color-mix(in srgb, var(--sa-be) 12%, transparent);
+  stroke: none;
+}
+
+.sa-tri-adg {
+  fill: color-mix(in srgb, var(--sa-rot) 13%, transparent);
+  stroke: var(--sa-rot);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+}
+
+.sa-seg {
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.sa-seg-be {
+  stroke: var(--sa-be);
+}
+
+.sa-seg-df {
+  stroke: var(--sa-df);
+}
+
+.sa-seg-ef {
+  stroke: var(--sa-ef);
+}
+
+.sa-seg-gf {
+  stroke: var(--sa-rot);
+  stroke-dasharray: 7 5;
+}
+
+.sa-angle-arc {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 1.5;
+}
+
+.sa-angle-label {
+  fill: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.sa-point {
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.sa-point-a,
+.sa-point-b,
+.sa-point-c,
+.sa-point-d {
+  fill: var(--sa-square);
+}
+
+.sa-point-e {
+  fill: var(--sa-be);
+}
+
+.sa-point-f {
+  fill: var(--sa-df);
+}
+
+.sa-point-g {
+  fill: var(--sa-rot);
+}
+
+.sa-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.sa-value {
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.sa-value-be {
+  fill: var(--sa-be);
+}
+
+.sa-value-df {
+  fill: var(--sa-df);
+}
+
+.sa-value-ef {
+  fill: var(--sa-ef);
+}
+
+.sa-value-gf {
+  fill: var(--sa-rot);
+}
+
+.sa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.sa-controls > label:not(.sa-toggle) {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.sa-controls input[type="range"] {
+  accent-color: var(--sa-be);
+  width: 100%;
+}
+
+.sa-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-toggle {
+  align-items: center;
+  color: var(--secondary);
+  display: flex;
+  font-size: 12px;
+  gap: 7px;
+}
+
+.sa-toggle input {
+  accent-color: var(--sa-rot);
+}
+
+.sa-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.sa-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sa-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.sa-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sa-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .sa-app {
+    padding: 14px;
+  }
+}
