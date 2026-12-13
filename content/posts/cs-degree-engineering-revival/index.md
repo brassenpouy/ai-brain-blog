@@ -1,8 +1,8 @@
 ---
 title: "CS 学位降温，工程专业回暖"
 date: "2026-12-07"
-lastmod: "2026-12-13T13:58:00+08:00"
-description: "John Crickett 说 CS 招生在降、EE/ME 在升。帖子没给数据来源，这四个百分比得先打个问号。"
+lastmod: "2026-12-13T14:20:00+08:00"
+description: "John Crickett 说 CS 招生在降、EE/ME 在升。我查了 NSC 和 UCAS 的公开数据，四个百分比对不上。"
 tags:
   - "教育"
   - "CS"
@@ -22,17 +22,19 @@ slug: "cs-degree-engineering-revival"
 | 美国 EE | 2024 年春到 2026 年春增长 26.1% |
 | 美国 ME | 同期增长 20.8% |
 
-这四个数放在一起，故事很顺：AI 把写代码的门槛打下来了，学生开始转向硬件。但帖子没附来源，四个数统计的也不是同一件事。
+这四个数放在一起，故事很顺：AI 把写代码的门槛打下来了，学生开始转向硬件。我把能公开下载的两组数据拉出来对了一下，结论没有帖子那么干脆。
 
-## 先把四个数字拆开
+## 先把数字对上
 
-美国 CS 的 -8.1%、-12.4%，如果指的是入学人数，通常来自 IPEDS 或各校的秋季 census；英国 CS 的 -3%、-7%，如果来自 UCAS，统计的是申请，不是入学。EE/ME 的 +26.1%、+20.8% 又是春到春。三个时间窗口，两套统计方式，直接拼成一张图，很容易得出一个实际上不存在的趋势。
+美国 CS 的 -8.1% 和 -12.4%，我先查 [NSC 的 Spring 2025 专业附表](https://nscresearchcenter.org/wp-content/uploads/CTEESpring2025-DataAppendix.xlsx)。它按 CIP 大类统计，四年制本科计算机与信息科学（CIP 11）2024 年是 627,809，2025 年是 629,049，同比 +0.2%。这不是纯 CS，也还是春季数据，和帖子的秋季/2026 口径不完全一样；但至少在这组公开数据里，看不到 -8.1% 的下降。IPEDS 的 2026 数据还没发布，NSC 的专业附表只到 Spring 2025，这两个数只能先对到这里。
 
-CS 的范围也不统一。有的学校把 CS 放在工程学院，有的放在文理学院；计算机工程、信息科学、数据科学经常单独统计。EE/ME 的基数比 CS 小，20% 的涨幅看着吓人，绝对人数未必能补上 CS 的下降。
+英国 CS 的 -3% 和 -7%，[UCAS 的 2026 end-of-cycle 数据](https://www.ucas.com/data-and-analysis/undergraduate-statistics-and-reports/ucas-undergraduate-end-of-cycle-data-resources-2026)更直接。计算机科学（CAH11-01-01）的主申请 2024 年是 512,510，2025 年 448,465，2026 年 404,780，分别是 -12.5% 和 -9.7%；只看英国本土申请，是 -12.5% 和 -10.6%。录取端，全部 accepted applicants 是 -9.9% 和 -8.6%，英国本土是 -9.6% 和 -7.8%。2026 年的 -7% 和英国本土录取的 -7.8% 接近，但 2025 年的 -3% 对不上。
 
-还有时间。2024 年春到 2026 年春只有两年，学费、学贷、签证、18 岁人口和疫情后的回调都在里面。CS 在 2010 年代扩招得厉害，现在的下降，可能有一部分只是往回走。IPEDS 这类数据本身也有滞后，2026 年的数字现在可能还没定稿。
+EE/ME 的 +26.1% 和 +20.8%，帖子说的是 2024 春到 2026 春。NSC 的 Spring 2025 只能看到 2024→2025 一年：EE 从 66,981 到 73,811，+10.2%；ME 从 154,958 到 169,152，+9.2%。一年涨 10% 已经很强，但两年要到 26%，EE 第二年还得再涨约 14%，ME 要再涨约 11%。不是不可能，只是帖子没给出处，我暂时没法确认。
 
-想自己核对，可以看 [IPEDS](https://nces.ed.gov/ipeds/)、[NSC](https://nscresearchcenter.org/current-term-enrollment-estimates/)、[CRA 的 Taulbee Survey](https://cra.org/resources/taulbee-survey/)、[UCAS](https://www.ucas.com/data-and-analysis/undergraduate-statistics-and-reports)、[ASEE](https://ira.asee.org/engineering-by-the-numbers/) 和 [BLS](https://www.bls.gov/ooh/)。它们的统计范围、更新时间和专业分类都不一样，放在一起之前，先确认它们数的是同一件事。
+所以，英国 CS 的方向对，幅度对不上；美国 CS 的 -8.1% 在 NSC 的春季数据里找不到；EE/ME 的两年涨幅也还缺公开数据。四个数字不能直接当证据。
+
+这不是说帖子一定错。美国 CS 的 2025/2026 可能是秋季入学，我手里的是 NSC 春季数据；英国 CS 的 -3/-7 也可能是别的统计口径。问题在于帖子没说明，四个数看起来像一张表，实际上可能来自几套口径。
 
 ## CS 降温，先是预期变了
 
