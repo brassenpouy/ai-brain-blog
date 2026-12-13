@@ -1,0 +1,159 @@
+:root {
+  --rm-red: #c2413a;
+  --rm-blue: #2f6d73;
+  --rm-node: #f1e7d0;
+}
+
+:root[data-theme="dark"] {
+  --rm-red: #ef8b84;
+  --rm-blue: #8fc7c3;
+  --rm-node: #2a2a2a;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.rm-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.rm-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rm-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.rm-edge {
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.rm-red {
+  stroke: var(--rm-red);
+}
+
+.rm-blue {
+  stroke: var(--rm-blue);
+}
+
+.rm-found-edge {
+  stroke-width: 7;
+}
+
+.rm-hit {
+  cursor: pointer;
+  pointer-events: stroke;
+  stroke: transparent;
+  stroke-linecap: round;
+  stroke-width: 18;
+}
+
+.rm-node {
+  fill: var(--rm-node);
+  stroke: var(--secondary);
+  stroke-width: 2;
+}
+
+.rm-node.rm-found {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.rm-node-label {
+  fill: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.rm-node.rm-found + .rm-node-label {
+  fill: var(--theme);
+}
+
+.rm-legend {
+  align-items: center;
+  color: var(--secondary);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.rm-legend span {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.rm-dot {
+  border-radius: 50%;
+  display: inline-block;
+  height: 9px;
+  width: 9px;
+}
+
+.rm-dot.rm-red {
+  background: var(--rm-red);
+}
+
+.rm-dot.rm-blue {
+  background: var(--rm-blue);
+}
+
+.rm-legend-note {
+  color: var(--secondary);
+  opacity: 0.75;
+}
+
+.rm-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+
+.rm-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rm-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.rm-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rm-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .rm-app {
+    padding: 14px;
+  }
+}
