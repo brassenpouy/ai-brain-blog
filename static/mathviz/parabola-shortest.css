@@ -1,0 +1,174 @@
+:root {
+  --ps-curve: #2f6d73;
+  --ps-guide: #3d7a4f;
+  --ps-pa: #b8642a;
+  --ps-pc: #c2413a;
+  --ps-pb: #7a5aa6;
+}
+
+:root[data-theme="dark"] {
+  --ps-curve: #8fc7c3;
+  --ps-guide: #8fd19e;
+  --ps-pa: #f0a46b;
+  --ps-pc: #ef8b84;
+  --ps-pb: #b9a0e0;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.ps-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ps-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ps-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.ps-axis {
+  stroke: var(--primary);
+  stroke-width: 1.2;
+}
+
+.ps-symaxis {
+  stroke: var(--secondary);
+  stroke-dasharray: 6 5;
+  stroke-width: 1.2;
+}
+
+.ps-guide {
+  stroke: var(--ps-guide);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+}
+
+.ps-curve {
+  fill: none;
+  stroke: var(--ps-curve);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.ps-seg {
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.ps-seg-pa {
+  stroke: var(--ps-pa);
+}
+
+.ps-seg-pb {
+  stroke: var(--ps-pb);
+  stroke-dasharray: 5 4;
+}
+
+.ps-seg-pc {
+  stroke: var(--ps-pc);
+}
+
+.ps-point {
+  fill: var(--ps-curve);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.ps-point-p {
+  fill: var(--ps-pa);
+}
+
+.ps-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.ps-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.ps-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.ps-controls input[type="range"] {
+  accent-color: var(--ps-pa);
+  width: 100%;
+}
+
+.ps-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.ps-readout[data-min="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ps-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ps-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.ps-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ps-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .ps-app {
+    padding: 14px;
+  }
+}
