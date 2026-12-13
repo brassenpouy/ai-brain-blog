@@ -1,0 +1,174 @@
+:root {
+  --hh-one: #2f6d73;
+  --hh-two: #7a5aa6;
+  --hh-bd: #b8642a;
+  --hh-ce: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --hh-one: #8fc7c3;
+  --hh-two: #b9a0e0;
+  --hh-bd: #f0a46b;
+  --hh-ce: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.hh-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.hh-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hh-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.hh-tri {
+  stroke-width: 2.5;
+}
+
+.hh-tri-1 {
+  fill: color-mix(in srgb, var(--hh-one) 9%, transparent);
+  stroke: var(--hh-one);
+}
+
+.hh-tri-2 {
+  fill: color-mix(in srgb, var(--hh-two) 9%, transparent);
+  stroke: var(--hh-two);
+}
+
+.hh-seg {
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.hh-seg-bd {
+  stroke: var(--hh-bd);
+}
+
+.hh-seg-ce {
+  stroke: var(--hh-ce);
+}
+
+.hh-point {
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.hh-point-a,
+.hh-point-b,
+.hh-point-c {
+  fill: var(--hh-one);
+}
+
+.hh-point-d,
+.hh-point-e {
+  fill: var(--hh-two);
+}
+
+.hh-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.hh-value {
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.hh-value-bd {
+  fill: var(--hh-bd);
+}
+
+.hh-value-ce {
+  fill: var(--hh-ce);
+}
+
+.hh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.hh-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 300px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.hh-controls input[type="range"] {
+  accent-color: var(--hh-two);
+  width: 100%;
+}
+
+.hh-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hh-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.hh-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hh-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.hh-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hh-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .hh-app {
+    padding: 14px;
+  }
+}
