@@ -1,0 +1,161 @@
+:root {
+  --dn-accent: #2f6d73;
+}
+
+:root[data-theme="dark"] {
+  --dn-accent: #8fc7c3;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.dn-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.dn-cards {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.dn-card {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 150px;
+  padding: 12px;
+  text-align: center;
+}
+
+.dn-card-title {
+  color: var(--secondary);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.dn-digits {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.dn-digits span {
+  align-items: center;
+  background: color-mix(in srgb, var(--dn-accent) 12%, transparent);
+  border: 1px solid var(--dn-accent);
+  border-radius: 5px;
+  color: var(--dn-accent);
+  display: flex;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  height: 44px;
+  justify-content: center;
+  width: 36px;
+}
+
+.dn-value {
+  color: var(--primary);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.dn-plus,
+.dn-equals {
+  color: var(--secondary);
+  font-size: 22px;
+}
+
+.dn-sum {
+  color: var(--accent);
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-width: 64px;
+  text-align: center;
+}
+
+.dn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.dn-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.dn-controls input[type="range"] {
+  accent-color: var(--dn-accent);
+  width: 100%;
+}
+
+.dn-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dn-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.dn-readout[data-solved="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dn-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dn-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.dn-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dn-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .dn-app {
+    padding: 14px;
+  }
+
+  .dn-card {
+    min-width: 130px;
+  }
+}
