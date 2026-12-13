@@ -1,0 +1,169 @@
+:root {
+  --ps-a: #2f6d73;
+  --ps-b: #b8642a;
+}
+
+:root[data-theme="dark"] {
+  --ps-a: #8fc7c3;
+  --ps-b: #f0a46b;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.ps-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ps-cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ps-card {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.ps-card-title {
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+.ps-value {
+  color: var(--primary);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.ps-note {
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+.ps-bars {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ps-bar-row {
+  align-items: center;
+  color: var(--secondary);
+  display: flex;
+  font-size: 12px;
+  gap: 10px;
+}
+
+.ps-bar-row > span {
+  flex: none;
+  width: 3.5em;
+}
+
+.ps-track {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  flex: 1;
+  height: 22px;
+  overflow: hidden;
+}
+
+.ps-bar {
+  height: 100%;
+  transition: width 160ms ease;
+}
+
+.ps-bar-a {
+  background: color-mix(in srgb, var(--ps-a) 50%, transparent);
+}
+
+.ps-bar-b {
+  background: color-mix(in srgb, var(--ps-b) 50%, transparent);
+}
+
+.ps-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.ps-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.ps-controls input[type="range"] {
+  accent-color: var(--ps-a);
+  width: 100%;
+}
+
+.ps-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.ps-readout[data-solved="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ps-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ps-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.ps-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ps-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .ps-app {
+    padding: 14px;
+  }
+
+  .ps-cards {
+    grid-template-columns: 1fr;
+  }
+}
