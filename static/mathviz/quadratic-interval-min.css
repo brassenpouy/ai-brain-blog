@@ -1,0 +1,141 @@
+:root {
+  --qi-curve: #2f6d73;
+  --qi-interval: #b8642a;
+  --qi-target: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --qi-curve: #8fc7c3;
+  --qi-interval: #f0a46b;
+  --qi-target: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.qi-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.qi-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qi-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.qi-interval {
+  fill: color-mix(in srgb, var(--qi-interval) 10%, transparent);
+}
+
+.qi-axis {
+  stroke: var(--primary);
+  stroke-width: 1.2;
+}
+
+.qi-target {
+  stroke: var(--qi-target);
+  stroke-dasharray: 6 5;
+  stroke-width: 1.5;
+}
+
+.qi-curve {
+  fill: none;
+  stroke: var(--qi-curve);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.qi-min-dot {
+  fill: var(--qi-target);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.qi-small {
+  fill: var(--qi-target);
+  font-size: 12px;
+}
+
+.qi-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.qi-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 280px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.qi-controls input[type="range"] {
+  accent-color: var(--qi-interval);
+  width: 100%;
+}
+
+.qi-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qi-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.qi-readout[data-hit="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.qi-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.qi-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.qi-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.qi-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .qi-app {
+    padding: 14px;
+  }
+}
