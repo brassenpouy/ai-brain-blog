@@ -1,0 +1,104 @@
+:root {
+  --ns-pos: #2f6d73;
+  --ns-neg: #b8642a;
+}
+
+:root[data-theme="dark"] {
+  --ns-pos: #8fc7c3;
+  --ns-neg: #f0a46b;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.ns-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ns-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ns-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.ns-controls input[type="range"] {
+  accent-color: var(--ns-pos);
+  width: 100%;
+}
+
+.ns-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ns-svg {
+  display: block;
+  height: auto;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.ns-axis {
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.ns-label {
+  fill: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ns-note {
+  fill: var(--secondary);
+  font-size: 11px;
+}
+
+.ns-bar.is-positive {
+  fill: var(--ns-pos);
+}
+
+.ns-bar.is-negative {
+  fill: var(--ns-neg);
+}
+
+.ns-value {
+  fill: var(--primary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ns-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+
+@media (max-width: 720px) {
+  .ns-app {
+    padding: 14px;
+  }
+
+  .ns-label {
+    font-size: 13px;
+  }
+
+  .ns-note {
+    font-size: 10px;
+  }
+}
