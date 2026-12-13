@@ -1,0 +1,132 @@
+:root {
+  --rt-line: #2f6d73;
+}
+
+:root[data-theme="dark"] {
+  --rt-line: #8fc7c3;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.rt-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.rt-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rt-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.rt-triangle {
+  fill: color-mix(in srgb, var(--rt-line) 12%, transparent);
+  stroke: var(--rt-line);
+  stroke-width: 2.5;
+}
+
+.rt-right-angle {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 1.2;
+}
+
+.rt-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rt-label-a {
+  fill: var(--rt-line);
+}
+
+.rt-label-b {
+  fill: var(--rt-line);
+}
+
+.rt-label-c {
+  fill: var(--secondary);
+}
+
+.rt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.rt-controls label {
+  color: var(--secondary);
+  display: grid;
+  flex: 1 1 260px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.rt-controls input[type="range"] {
+  accent-color: var(--rt-line);
+  width: 100%;
+}
+
+.rt-controls output {
+  color: var(--primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.rt-readout[data-solved="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rt-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rt-presets button {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.rt-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rt-presets button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .rt-app {
+    padding: 14px;
+  }
+}
