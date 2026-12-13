@@ -1,0 +1,112 @@
+:root {
+  --inr-tri: #2f6d73;
+  --inr-circle: #b8642a;
+  --inr-a: #b8642a;
+  --inr-b: #7a5aa6;
+  --inr-c: #c2413a;
+}
+
+:root[data-theme="dark"] {
+  --inr-tri: #8fc7c3;
+  --inr-circle: #f0a46b;
+  --inr-a: #f0a46b;
+  --inr-b: #b9a0e0;
+  --inr-c: #ef8b84;
+}
+
+.mathviz {
+  margin: 28px 0 34px;
+}
+
+.inr-app {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.inr-stage {
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.inr-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.inr-tri {
+  fill: color-mix(in srgb, var(--inr-tri) 6%, transparent);
+  stroke: var(--inr-tri);
+  stroke-width: 2.5;
+}
+
+.inr-split {
+  stroke: none;
+}
+
+.inr-split-a {
+  fill: color-mix(in srgb, var(--inr-a) 14%, transparent);
+}
+
+.inr-split-b {
+  fill: color-mix(in srgb, var(--inr-b) 14%, transparent);
+}
+
+.inr-split-c {
+  fill: color-mix(in srgb, var(--inr-c) 14%, transparent);
+}
+
+.inr-circle {
+  fill: none;
+  stroke: var(--inr-circle);
+  stroke-width: 2.5;
+}
+
+.inr-center {
+  fill: var(--inr-circle);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.inr-label {
+  fill: var(--secondary);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke: var(--theme);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.inr-controls {
+  margin-top: 10px;
+}
+
+.inr-toggle {
+  align-items: center;
+  color: var(--secondary);
+  display: inline-flex;
+  font-size: 12px;
+  gap: 7px;
+}
+
+.inr-toggle input {
+  accent-color: var(--inr-circle);
+}
+
+.inr-readout {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 720px) {
+  .inr-app {
+    padding: 14px;
+  }
+}
